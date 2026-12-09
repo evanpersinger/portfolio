@@ -55,6 +55,7 @@ const COMMANDS = ['ls', 'cd', 'cat', 'find', 'echo', 'pwd', 'whoami', 'history',
 const HELP_LINES = [
   'ls            list this folder',
   'cd <name>     go to a section or folder',
+  'cd ..         go back to ~',
   'cat <name>    print a section',
   'find <term>   search section and project names',
   'echo <text>   print text, or more about a project',
@@ -215,6 +216,8 @@ function Terminal() {
       case 'ls':
         if (dir === 'root') {
           lines.push(ENTRIES.map(entryLabel).join('  '))
+        } else if (dir === 'projects') {
+          lines.push(Object.keys(PROJECT_DETAILS).join('  '))
         }
         break
       case 'cd': {
